@@ -1,0 +1,95 @@
+const express=require('express');
+const router=express.Router();
+
+router.use(express.json())
+router.use(express.urlencoded({extended:true}))
+
+const employeeData=[
+    {
+        "id":1,
+        "name":"Krish",
+        "designation":"Project Manager",
+        "location":"TVM",
+        "salary":66000
+    },
+    {
+        "id":2,
+        "name":"Elizabeth",
+        "designation":"Data Scientist",
+        "location":"Calicut",
+        "salary":30000
+    },
+    {
+        "id":3,
+        "name":"Tiya",
+        "designation":"Software Engineer",
+        "location":"TVM",
+        "salary":18000
+    },
+    {
+        "id":4,
+        "name":"Dona",
+        "designation":"Software Engineer",
+        "location":"TVM",
+        "salary":18000
+    }
+]
+
+function employeeRoutes(nav){
+                      //Fetching Employees set
+   router.get('/',(req,res)=>{
+    res.render("home",{
+        employeeData,
+        nav
+    })
+   })
+    
+   //Reg Form
+   router.get('/form',(req,res)=>{
+    res.render("addEmployee",{
+        nav
+    })
+   })
+
+   //Adding Employees
+   router.post('/add',(req,res)=>{
+    employeeData.push(req.body);
+    res.redirect('/employees')
+   })
+   
+   //Get Employee using Id
+  router.get('/edit/:id',(req,res)=>{
+    const id=parseInt(req.params.id)
+    const employee=employeeData.find(emp=>emp.id===id)
+    res.render('editEmployee',{
+        employee,
+        nav
+    })
+  })
+
+  //Update Employee Using Id
+  router.put('/update/:id',(req,res)=>{
+    const id=parseInt(req.params.id)
+    const index=employeeData.findIndex(emp=>emp.id===id)
+    employeeData.splice(index,1,{
+        id:id,
+        name:req.body.name,
+        designation:req.body.designation,
+        location:req.body.location,
+        salary:req.body.salary
+    });
+    res.redirect('/employees')
+  })
+
+  //Delete Employee Using Id
+  router.delete('/remove/:id',(req,res)=>{
+    const id=parseInt(req.params.id)
+    const index=employeeData.findIndex(emp=>emp.id===id)
+    employeeData.splice(index,1)
+    res.redirect('/employees')
+  })
+
+   return router;
+}
+
+module.exports=employeeRoutes

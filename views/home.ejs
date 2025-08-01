@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+</head>
+<body>
+                                                    <!-- navBar    -->
+<nav class="navbar navbar-expand-lg bg-warning">
+  <div class="container-fluid">
+    <h3 class="text-white">
+      <i><span style="color: tomato;"><b>E</b></span>mployee<span style="color: tomato;"><b>A</b></span>pp</i>
+    </h3>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/employees">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/employees/form">Add Employee</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+                                         <!-- Employees Details -->
+<div class="row row-cols-1 row-cols-md-3 g-4 m-3">
+    <%for(let i=0;i<employeeData.length;i++){%>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Name:<%=employeeData[i].name%></h5>
+                <p class="card-text">Id:<%=employeeData[i].id%></p>
+                <p class="card-text">Designation:<%=employeeData[i].designation%></p>
+                <p class="card-text">Location:<%=employeeData[i].location%></p>
+                <p class="card-text">Salary:<%=employeeData[i].salary%></p>
+                <div class="divbtn" style="display: flex;">
+                <form action="/employees/edit/<%= employeeData[i].id%>" method="get">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </form>
+                <form action="/employees/remove/<%= employeeData[i].id%>?_method=Delete" method="post" onsubmit="return confirmDelete('<%= employeeData[i].name %>')">
+                <button type="submit" class="btn btn-danger ms-2">Delete</button>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+<%}%>
+</div>
+
+<script>
+  function confirmDelete(name) {
+    return confirm(`Removing details of ${name}?`);
+  }
+</script>
+
+
+</body>
+</html>
